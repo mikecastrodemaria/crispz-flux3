@@ -6,6 +6,17 @@ The app version lives in `cz_core.py` (`APP_VERSION`) and is shown in the browse
 
 ## Unreleased
 
+- **Edit model: the message names the checkpoint really used** (2026-12-23, found on
+  crispz-moss by Mike, same code here): "Check edit model availability" quoted the base repo whatever checkpoint
+  was selected (a single-file checkpoint was never named), and the edit model dropdown
+  answered "model set ... (applied on the next edit, saved)" for a value it ignored on
+  the spot (the editor IS the checkpoint of the Models tab). The message now says "the checkpoint selected in the Models tab, today `<file or
+  repo>`" (a single file adds that the base repo lends its VAE and text encoder) and
+  tells the Base checkpoint (real CFG) from the distilled one, instead of a note
+  copied from klein. The dropdown shows that
+  same model and answers "Ignored: ... change it in the Models tab" to anything else
+  (`cz_pipeline.effective_model_label`); the settings button is named like the tab's.
+  Test `tests/test_edit_model_message.py`.
 - **Edit (references): "Output size from Settings"** (2026-11-15, asked by Mike, ported
   from crispz-moss): a checkbox of the Edit tab; off (default) the result follows Ref 1's
   size and ratio, on it takes the Settings width / height and aspect ratio. The engine
