@@ -322,7 +322,7 @@ profile is skipped for FLUX.3 names with a log line.
 ## Using a reference image (multi-reference status)
 
 **Available now: img2img.** To guide generation with a reference image, use
-**Input Image, Upscale or img2img** (uncheck "ESRGAN upscale" for a pure img2img
+**Input Image, Upscale / img2img** (uncheck "ESRGAN upscale" for a pure img2img
 refine). One reference image + your prompt. The **strength is a fraction of the
 steps**, diffusers' own rule: 0.35 runs 6 of the 16 steps from the matching point of
 FLUX.3's shifted schedule.
